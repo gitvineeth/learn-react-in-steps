@@ -31,7 +31,7 @@ function App() {
 	 <SubjectCard subject="chemistry" mark={cheMark}/>
 	 <SubjectCard subject="physics" mark={phyMark}/>
 	 
-	 <h1> total percentage = {((mathMark+phyMark+cheMark)*0.33)} </h1>
+	 <h1> total percentage = {((mathMark+phyMark+cheMark)*0.33).toFixed(3)} </h1>
 	 <h1> Result: {(mathMark>35&&phyMark>35&&cheMark>35)?`Qualified`:`Failed`} </h1>
 	 </>
   )
