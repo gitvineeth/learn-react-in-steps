@@ -8,31 +8,33 @@ import MarkCounter from './MarkCounter'
 import SubjectCard from './SubjectCard'
 
 function App() {
-  const [count, setCount] = useState(0);
   const[mathMark,setMathMark]=useState(0);
- 
-   const[phyMark,setPhyMark]=useState(0);
- 
-   const[cheMark,setCheMark]=useState(0);
-   const updateData = (value,setValue,increment)=> {
-	 setValue(value+increment);  
-   };
+  const[phyMark,setPhyMark]=useState(0);
+  const[cheMark,setCheMark]=useState(0);
+  
+  const handleInputChange = (event,setter)=> {
+	const mark = event.target.value;
+    console.log(mark);
+	setter(Number(mark));
+
+  };
+   
   
 
   return (
     <>
-     <GreetingApp/>
-	 <WelcomeCard/>
-	 <MarkCounter/>
-	 <button onClick={()=>updateData(mathMark,setMathMark,2)}>improve MAth mark </button>
-	 	 <button onClick={()=>updateData(phyMark,setPhyMark,5)}>improve Physics mark </button>
-		 	 <button onClick={()=>updateData(cheMark,setCheMark,10)}>improve Chemistry mark </button>
-	 <SubjectCard subject="maths" mark={mathMark}/>
-	 <SubjectCard subject="chemistry" mark={cheMark}/>
-	 <SubjectCard subject="physics" mark={phyMark}/>
-	 
-	 <h1> total percentage = {((mathMark+phyMark+cheMark)*0.33).toFixed(3)} </h1>
-	 <h1> Result: {(mathMark>35&&phyMark>35&&cheMark>35)?`Qualified`:`Failed`} </h1>
+    <div> 
+	<h1> MathsMark </h1>
+	<input type = "number" value={mathMark} onChange={(e)=>handleInputChange(e,setMathMark)}/>
+	<h1> Physics Mark </h1>
+	<input type = "number" value={phyMark} onChange={(e)=>handleInputChange(e,setPhyMark)}/>
+	<h1> Chemistry Mark </h1>
+	<input type = "number" value={cheMark} onChange={(e)=>handleInputChange(e,setCheMark)}/>
+	<SubjectCard subject="Maths" mark={mathMark}/>
+		<SubjectCard subject="Physics" mark={phyMark}/>
+			<SubjectCard subject="Chemistry" mark={cheMark}/>
+	</div>
+	
 	 </>
   )
 }
