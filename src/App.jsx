@@ -8,14 +8,18 @@ import MarkCounter from './MarkCounter'
 import SubjectCard from './SubjectCard'
 
 function App() {
-  const[mathMark,setMathMark]=useState(0);
-  const[phyMark,setPhyMark]=useState(0);
-  const[cheMark,setCheMark]=useState(0);
+  const[mark,setMark] = useState({
+  math:0,
+  physics:0,
+  Chemistry:0
+  }
+  );
   
-  const handleInputChange = (event,setter)=> {
-	const mark = event.target.value;
-    console.log(mark);
-	setter(Number(mark));
+  
+  const handleInputChange = (event,key)=> {
+	  const updatedMark  =Number(event.target.value);
+	console.log(key+": "+updatedMark);
+	setMark({...mark,[key]:updatedMark});
 
   };
    
@@ -25,14 +29,11 @@ function App() {
     <>
     <div> 
 	<h1> MathsMark </h1>
-	<input type = "number" value={mathMark} onChange={(e)=>handleInputChange(e,setMathMark)}/>
-	<h1> Physics Mark </h1>
-	<input type = "number" value={phyMark} onChange={(e)=>handleInputChange(e,setPhyMark)}/>
-	<h1> Chemistry Mark </h1>
-	<input type = "number" value={cheMark} onChange={(e)=>handleInputChange(e,setCheMark)}/>
-	<SubjectCard subject="Maths" mark={mathMark}/>
-		<SubjectCard subject="Physics" mark={phyMark}/>
-			<SubjectCard subject="Chemistry" mark={cheMark}/>
+    <input type="number" value={mark.math==0?" ":mark.math} onChange={(event)=>handleInputChange(event,'math')} />
+    <h1> Physics Mark </h1>
+    <input type="number" value={mark.physics==0?" ":mark.physics} onChange={(event)=>handleInputChange(event,'physics')} />
+
+
 	</div>
 	
 	 </>
