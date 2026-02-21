@@ -17,9 +17,13 @@ function App() {
   
   
   const handleInputChange = (event,key)=> {
-	  const updatedMark  =Number(event.target.value);
+	  let updatedMark  =Number(event.target.value)||0;
 	console.log(key+": "+updatedMark);
-	setMark({...mark,[key]:updatedMark});
+	setMark(prev => ({
+      ...prev,
+      [key]: updatedMark
+    }));
+	
 
   };
    
@@ -29,9 +33,9 @@ function App() {
     <>
     <div> 
 	<h1> MathsMark </h1>
-    <input type="number" value={mark.math==0?" ":mark.math} onChange={(event)=>handleInputChange(event,'math')} />
+    <input type="text" value={mark.math==0?" ":mark.math} onChange={(event)=>handleInputChange(event,'math')} min="0" max="100" />
     <h1> Physics Mark </h1>
-    <input type="number" value={mark.physics==0?" ":mark.physics} onChange={(event)=>handleInputChange(event,'physics')} />
+    <input type="text" value={mark.physics==0?" ":mark.physics} onChange={(event)=>handleInputChange(event,'physics')} min="0" max="100" />
 
 
 	</div>
